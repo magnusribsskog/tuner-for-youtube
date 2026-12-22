@@ -8,8 +8,9 @@
 > **YouTube removed infinite scroll from that account**: the homepage stopped
 > loading more videos.
 >
-> Tuner now never hides more than **30% of any batch** of videos, so most of
-> what YouTube sends you is still shown and counted as seen. In our testing the
+> Tuner now stops hiding once **30% of a batch** of videos is hidden (a batch is
+> what it finds in one look at the page), so most of what YouTube sends you is
+> still shown and counted as seen. In our testing the
 > feed keeps loading. But we are **still finding out where the safe limit is**,
 > and we can only learn it through use, over days, on real accounts.
 >
@@ -35,21 +36,22 @@ want.
 
 | Filter | What it catches |
 |---|---|
-| **PHRASE** | Clickbait words in titles (`INSANE`, `GONE WRONG`, `BREAKS REALITY`…), plus any phrases you add yourself |
-| **SLOP** | Titles with missing apostrophes (`dont`, `im`, `wont`…) or punctuation stacked up like `!!!` and `??` |
+| **PHRASE** | Clickbait words anywhere in a title (`INSANE`, `SECRET`, `GONE WRONG`…), in capitals or not, plus any phrases you add yourself |
+| **SLOP** | Titles with missing apostrophes (`dont`, `im`, `wont`…) or punctuation stacked up like `!!!`, `??` and `...` |
 | **CAPS** | Titles that are more than half capital letters |
-| **DUPE** | Channel flooding: only one video per channel per batch |
+| **DUPE** | Channel flooding: only one video per channel, until you go to another page |
 | **WATCHED** | Videos you've already watched more than 90% of |
 
-Each filter can be switched off in the popup for the current session. The
+Click the toolbar icon to open the popup. Each filter can be switched off there for the current session. The
 popup counts what was removed; the in-page log shows each title and the rule
 that caught it.
 
 ## The 30% ceiling
 
-However many videos match, Tuner never hides more than 30% of what YouTube
-delivers in one batch. Matches beyond that are spared and logged as such
-(🍀 *spared by the ceiling*). This is deliberate: YouTube counts videos as seen
+However many videos match, Tuner stops hiding once 30% of the batch is hidden.
+The check comes before each removal, so the last one can tip it over: in a very
+small batch, one video of one or two of four. Matches beyond that are spared;
+the Brainrot Parade below shows which (🍀 *spared by the ceiling*). This is deliberate: YouTube counts videos as seen
 when they appear on screen, and a page where most videos vanish unseen looks
 like a scraper to it. The ceiling keeps Tuner's footprint close to a person
 scrolling past things they don't want. It is not adjustable.
@@ -75,10 +77,13 @@ Two buttons there save files, **only when you click them**:
 
 - **✱** exports a short session report: counts per filter and the titles that
   were removed.
-- **📸** saves a snapshot of the current page.
+- **📸** saves a snapshot of the current page. **It is the whole page, as you see
+  it when signed in**: your recommendations, your subscriptions in the sidebar, and
+  whatever else YouTube put there.
 
-These are the most useful things to attach to a bug report. Tuner never
-downloads anything on its own.
+Both help with a bug report, and the session report (✱) is usually enough. Don't
+post a snapshot in public without reading through it. Tuner never downloads
+anything on its own.
 
 ## Clown mode 🤡
 
@@ -108,9 +113,14 @@ Not yet in the Chrome Web Store.
 ## Privacy
 
 Tuner has no server, no analytics and no network access of its own. It reads
-the YouTube homepage, hides some cards, and stores only your settings, your
-phrase list and its learned page structure in your browser. Diagnostic files
-are saved only when you click for them, and stay on your machine.
+the YouTube homepage, hides some cards, and stores this in your browser:
+
+- your settings and your phrase list
+- the page structure it has learned, with a few homepage video titles it learned from
+- the last five titles it hid, so it can find the videos again if the page changes
+- counts and times for the last 30 sessions: how many videos it looked at and hid, and why
+
+Diagnostic files are saved only when you click for them, and stay on your machine.
 
 ## Contributing
 
