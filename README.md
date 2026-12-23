@@ -49,8 +49,8 @@ that caught it.
 ## The 30% ceiling
 
 However many videos match, Tuner stops hiding once 30% of the batch is hidden.
-The check comes before each removal, so the last one can tip it over: in a very
-small batch, one video of one or two of four. Matches beyond that are spared;
+The check comes before each removal, so the last one can tip it over: all of a
+batch of one video, or two videos out of four. Matches beyond that are spared;
 the Brainrot Parade below shows which (🍀 *spared by the ceiling*). This is deliberate: YouTube counts videos as seen
 when they appear on screen, and a page where most videos vanish unseen looks
 like a scraper to it. The ceiling keeps Tuner's footprint close to a person
